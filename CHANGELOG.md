@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-*
+* Python unit tests in GitLab CI after a new release of a build dependency required a packaging tool version that no longer runs them
 
 ## [0.15.0] - 2026-11-23
 

@@ -101,7 +101,12 @@ test-pyo3:
     - rustup toolchain install $RUST_VERSION
     - rustup override set $RUST_VERSION
     - rustc --version
-    - python3 setup.py test
+    - DEBIAN_FRONTEND=noninteractive apt-get install -y -q python3-venv
+    - python3 -m venv venv
+    - venv/bin/pip install --upgrade pip
+    - venv/bin/pip install -r requirements.txt pytest numpy
+    - venv/bin/pip install --no-build-isolation -e .
+    - venv/bin/pytest
 
 deploy-netlify-preview:
   stage: deploy
