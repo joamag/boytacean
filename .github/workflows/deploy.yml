@@ -180,10 +180,15 @@ jobs:
             vcpkg-${{ runner.arch }}-${{ runner.os }}-
       - name: Build SDL
         # the locked winapi of cargo-vcpkg does not build for ARM64 Windows,
-        # and its latest dependencies need a newer Rust than the project
+        # so it is installed from its crate with only winapi updated
         run: |
-          cd frontends/sdl
-          cargo +stable install cargo-vcpkg && cargo vcpkg -v build
+          cd $env:RUNNER_TEMP
+          curl -sSfL -o cargo-vcpkg.crate https://static.crates.io/crates/cargo-vcpkg/cargo-vcpkg-0.1.7.crate
+          if ((Get-FileHash cargo-vcpkg.crate).Hash -ne "5ee089dc3e9db9d3e175ddb35a5143252807c88a28147b88372c65e990369750") { exit 1 }
+          tar -xzf cargo-vcpkg.crate
+          cd $env:GITHUB_WORKSPACE/frontends/sdl
+          cargo update --manifest-path $env:RUNNER_TEMP/cargo-vcpkg-0.1.7/Cargo.toml -p winapi --precise 0.3.9
+          cargo install --path $env:RUNNER_TEMP/cargo-vcpkg-0.1.7 --locked && cargo vcpkg -v build
           cargo build --release
       - name: Build Libretro
         run: |
