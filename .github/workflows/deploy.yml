@@ -56,7 +56,7 @@ jobs:
   build-linux-arm64:
     name: Build Linux ARM64
     timeout-minutes: 30
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     container: rust:1.86.0
     # vcpkg-rs has no default triplet for ARM64 Linux, and the native build
     # links with the system linker, not the cross linker of .cargo/config.toml
