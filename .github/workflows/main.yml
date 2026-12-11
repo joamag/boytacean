@@ -199,8 +199,6 @@ jobs:
       - name: Print Rust information
         run: rustc --version
       - name: Cache SDL build
-        # restores only the caches of this image, as the libraries built
-        # in another one may need a newer glibc than this one has
         uses: actions/cache@v6
         with:
           path: |
@@ -368,8 +366,6 @@ jobs:
       - name: Print Rust information
         run: rustc --version
       - name: Cache SDL build
-        # restores only the caches of this image, as the libraries built
-        # in another one may need a newer glibc than this one has
         uses: actions/cache@v6
         with:
           path: |
