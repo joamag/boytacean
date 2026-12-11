@@ -22,13 +22,16 @@ jobs:
             ~/.cache/vcpkg
             ~/vcpkg
             target/vcpkg
-          key: vcpkg-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          key: vcpkg-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
-            vcpkg-${{ runner.os }}-
+            vcpkg-${{ runner.arch }}-${{ runner.os }}-
       - name: Build SDL
+        # SDL2 builds its Wayland, PulseAudio and PipeWire backends only when their
+        # development packages are installed, else it has only X11 and OSS
         run: |
           cd frontends/sdl
           apt-get update && apt-get install -y -q zip python3-jinja2
+          apt-get install -y -q pkg-config libwayland-dev libxkbcommon-dev libegl1-mesa-dev libdecor-0-dev libpulse-dev libpipewire-0.3-dev
           cargo install cargo-vcpkg --locked && cargo vcpkg -v build
           cargo build --release
       - name: Build Libretro
@@ -80,9 +83,12 @@ jobs:
           restore-keys: |
             vcpkg-${{ runner.arch }}-${{ runner.os }}-
       - name: Build SDL
+        # SDL2 builds its Wayland, PulseAudio and PipeWire backends only when their
+        # development packages are installed, else it has only X11 and OSS
         run: |
           cd frontends/sdl
           apt-get update && apt-get install -y -q zip python3-jinja2
+          apt-get install -y -q pkg-config libwayland-dev libxkbcommon-dev libegl1-mesa-dev libdecor-0-dev libpulse-dev libpipewire-0.3-dev
           cargo install cargo-vcpkg --locked && cargo vcpkg -v build
           cargo build --release
       - name: Build Libretro
