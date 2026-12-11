@@ -24,9 +24,8 @@ jobs:
             ~/.cache/vcpkg
             ~/vcpkg
             target/vcpkg
-          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          key: vcpkg-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
-            vcpkg-${{ runner.os }}-${{ runner.arch }}-
             vcpkg-${{ runner.os }}-
       - name: Build SDL
         run: |
@@ -79,10 +78,9 @@ jobs:
             ~/.cache/vcpkg
             ~/vcpkg
             target/vcpkg
-          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          key: vcpkg-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
-            vcpkg-${{ runner.os }}-${{ runner.arch }}-
-            vcpkg-${{ runner.os }}-
+            vcpkg-${{ runner.arch }}-${{ runner.os }}-
       - name: Build SDL
         run: |
           cd frontends/sdl
@@ -130,9 +128,8 @@ jobs:
             ~/.cache/vcpkg
             ~/vcpkg
             target/vcpkg
-          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          key: vcpkg-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
-            vcpkg-${{ runner.os }}-${{ runner.arch }}-
             vcpkg-${{ runner.os }}-
       - name: Build SDL
         run: |
@@ -178,15 +175,15 @@ jobs:
             ~/.cache/vcpkg
             ~/vcpkg
             target/vcpkg
-          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          key: vcpkg-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
-            vcpkg-${{ runner.os }}-${{ runner.arch }}-
-            vcpkg-${{ runner.os }}-
+            vcpkg-${{ runner.arch }}-${{ runner.os }}-
       - name: Build SDL
-        # the locked winapi of cargo-vcpkg does not build for ARM64 Windows
+        # the locked winapi of cargo-vcpkg does not build for ARM64 Windows,
+        # and its latest dependencies need a newer Rust than the project
         run: |
           cd frontends/sdl
-          cargo install cargo-vcpkg && cargo vcpkg -v build
+          cargo +stable install cargo-vcpkg && cargo vcpkg -v build
           cargo build --release
       - name: Build Libretro
         run: |
@@ -228,10 +225,9 @@ jobs:
             ~/.cache/vcpkg
             ~/vcpkg
             target/vcpkg
-          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          key: vcpkg-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
-            vcpkg-${{ runner.os }}-${{ runner.arch }}-
-            vcpkg-${{ runner.os }}-
+            vcpkg-${{ runner.arch }}-${{ runner.os }}-
       - name: Build SDL
         run: |
           cd frontends/sdl
@@ -276,9 +272,8 @@ jobs:
             ~/.cache/vcpkg
             ~/vcpkg
             target/vcpkg
-          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          key: vcpkg-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
-            vcpkg-${{ runner.os }}-${{ runner.arch }}-
             vcpkg-${{ runner.os }}-
       - name: Build SDL
         run: |
