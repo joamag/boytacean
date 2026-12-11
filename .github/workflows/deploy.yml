@@ -30,8 +30,7 @@ jobs:
         # development packages are installed, else it has only X11 and OSS
         run: |
           cd frontends/sdl
-          apt-get update && apt-get install -y -q zip python3-jinja2
-          apt-get install -y -q pkg-config libwayland-dev libxkbcommon-dev libegl1-mesa-dev libdecor-0-dev libpulse-dev libpipewire-0.3-dev
+          apt-get update && apt-get install -y -q zip python3-jinja2 pkg-config libwayland-dev libxkbcommon-dev libegl1-mesa-dev libdecor-0-dev libpulse-dev libpipewire-0.3-dev
           cargo install cargo-vcpkg --locked && cargo vcpkg -v build
           cargo build --release
       - name: Build Libretro
@@ -87,8 +86,7 @@ jobs:
         # development packages are installed, else it has only X11 and OSS
         run: |
           cd frontends/sdl
-          apt-get update && apt-get install -y -q zip python3-jinja2
-          apt-get install -y -q pkg-config libwayland-dev libxkbcommon-dev libegl1-mesa-dev libdecor-0-dev libpulse-dev libpipewire-0.3-dev
+          apt-get update && apt-get install -y -q zip python3-jinja2 pkg-config libwayland-dev libxkbcommon-dev libegl1-mesa-dev libdecor-0-dev libpulse-dev libpipewire-0.3-dev
           cargo install cargo-vcpkg --locked && cargo vcpkg -v build
           cargo build --release
       - name: Build Libretro
