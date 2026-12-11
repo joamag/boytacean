@@ -19,6 +19,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 *
 
+## [0.16.0] - 2026-12-11
+
+### Added
+
+* ARM64 builds of the SDL front-end, the libretro core and the library for Linux, Windows and macOS in every release
+
+### Fixed
+
+* macOS x64 release builds that were in fact built for Apple Silicon
+* Python unit tests in GitLab CI after a new release of a build dependency required a packaging tool version that no longer runs them
+
 ## [0.15.0] - 2026-11-23
 
 ### Added
