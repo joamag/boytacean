@@ -61,8 +61,11 @@ jobs:
     timeout-minutes: 30
     runs-on: ubuntu-24.04-arm
     container: rust:1.86.0
+    # vcpkg-rs has no default triplet for ARM64 Linux, and the native build
+    # links with the system linker, not the cross linker of .cargo/config.toml
     env:
       VCPKGRS_TRIPLET: arm64-linux
+      CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: gcc
     steps:
       - name: Checkout code from repository
         uses: actions/checkout@v6
@@ -180,9 +183,10 @@ jobs:
             vcpkg-${{ runner.os }}-${{ runner.arch }}-
             vcpkg-${{ runner.os }}-
       - name: Build SDL
+        # the locked winapi of cargo-vcpkg does not build for ARM64 Windows
         run: |
           cd frontends/sdl
-          cargo install cargo-vcpkg --locked && cargo vcpkg -v build
+          cargo install cargo-vcpkg && cargo vcpkg -v build
           cargo build --release
       - name: Build Libretro
         run: |
