@@ -3,6 +3,8 @@ on:
   push:
     tags:
       - "*"
+    branches:
+      - feat/arm64-release-builds
 jobs:
   build-linux:
     name: Build Linux
@@ -341,6 +343,7 @@ jobs:
           retention-days: 5
   release:
     name: Release
+    if: startsWith(github.ref, 'refs/tags/')
     needs: [build-linux, build-linux-arm64, build-windows, build-windows-arm64, build-mac, build-mac-arm64, build-wasm]
     timeout-minutes: 10
     runs-on: ubuntu-latest
