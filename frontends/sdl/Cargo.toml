@@ -51,3 +51,4 @@ rev = "2025.10.17"
 
 [package.metadata.vcpkg.target]
 x86_64-pc-windows-msvc = { triplet = "x64-windows-static-md" }
+aarch64-pc-windows-msvc = { triplet = "arm64-windows-static-md" }

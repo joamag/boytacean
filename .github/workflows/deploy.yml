@@ -22,8 +22,9 @@ jobs:
             ~/.cache/vcpkg
             ~/vcpkg
             target/vcpkg
-          key: vcpkg-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
+            vcpkg-${{ runner.os }}-${{ runner.arch }}-
             vcpkg-${{ runner.os }}-
       - name: Build SDL
         run: |
@@ -53,6 +54,55 @@ jobs:
             target/release/libboytacean.so
             target/release/boytacean_libretro.so
           retention-days: 5
+  build-linux-arm64:
+    name: Build Linux ARM64
+    timeout-minutes: 30
+    runs-on: ubuntu-24.04-arm
+    container: rust:1.86.0
+    env:
+      VCPKGRS_TRIPLET: arm64-linux
+    steps:
+      - name: Checkout code from repository
+        uses: actions/checkout@v6
+      - name: Build Base
+        run: cargo build --release
+      - name: Cache SDL build
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.vcpkg-root
+            ~/.cache/vcpkg
+            ~/vcpkg
+            target/vcpkg
+          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          restore-keys: |
+            vcpkg-${{ runner.os }}-${{ runner.arch }}-
+            vcpkg-${{ runner.os }}-
+      - name: Build SDL
+        run: |
+          cd frontends/sdl
+          apt-get update && apt-get install -y -q zip python3-jinja2
+          cargo install cargo-vcpkg --locked && cargo vcpkg -v build
+          cargo build --release
+      - name: Build Libretro
+        run: |
+          cd frontends/libretro
+          cargo build --release
+      - name: Transform filenames
+        run: |
+          cd target/release
+          mv boytacean-sdl boytacean-sdl-linux-arm64
+          mv libboytacean.so libboytacean-linux-arm64.so
+          mv libboytacean_libretro.so boytacean_libretro-linux-arm64.so
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: boytacean-linux-arm64
+          path: |
+            target/release/boytacean-sdl-linux-arm64
+            target/release/libboytacean-linux-arm64.so
+            target/release/boytacean_libretro-linux-arm64.so
+          retention-days: 5
   build-windows:
     name: Build Windows
     timeout-minutes: 30
@@ -75,8 +125,9 @@ jobs:
             ~/.cache/vcpkg
             ~/vcpkg
             target/vcpkg
-          key: vcpkg-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
+            vcpkg-${{ runner.os }}-${{ runner.arch }}-
             vcpkg-${{ runner.os }}-
       - name: Build SDL
         run: |
@@ -100,10 +151,60 @@ jobs:
             target/release/boytacean.dll
             target/release/boytacean_libretro.dll
           retention-days: 5
+  build-windows-arm64:
+    name: Build Windows ARM64
+    timeout-minutes: 30
+    runs-on: windows-11-arm
+    steps:
+      - name: Checkout code from repository
+        uses: actions/checkout@v6
+      - name: Setup Rust
+        run: |
+          rustup install 1.86.0
+          rustup override set 1.86.0
+          rustup default stable-msvc
+      - name: Build Base
+        run: cargo build --release
+      - name: Cache SDL build
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.vcpkg-root
+            ~/.cache/vcpkg
+            ~/vcpkg
+            target/vcpkg
+          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          restore-keys: |
+            vcpkg-${{ runner.os }}-${{ runner.arch }}-
+            vcpkg-${{ runner.os }}-
+      - name: Build SDL
+        run: |
+          cd frontends/sdl
+          cargo install cargo-vcpkg --locked && cargo vcpkg -v build
+          cargo build --release
+      - name: Build Libretro
+        run: |
+          cd frontends/libretro
+          cargo build --release
+      - name: Transform filenames
+        run: |
+          cd target/release
+          mv boytacean-sdl.exe boytacean-sdl-win32-arm64.exe
+          mv boytacean.dll boytacean-win32-arm64.dll
+          mv boytacean_libretro.dll boytacean_libretro-win32-arm64.dll
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: boytacean-win32-arm64
+          path: |
+            target/release/boytacean-sdl-win32-arm64.exe
+            target/release/boytacean-win32-arm64.dll
+            target/release/boytacean_libretro-win32-arm64.dll
+          retention-days: 5
   build-mac:
     name: Build Mac
     timeout-minutes: 30
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - name: Checkout code from repository
         uses: actions/checkout@v6
@@ -121,8 +222,9 @@ jobs:
             ~/.cache/vcpkg
             ~/vcpkg
             target/vcpkg
-          key: vcpkg-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
+            vcpkg-${{ runner.os }}-${{ runner.arch }}-
             vcpkg-${{ runner.os }}-
       - name: Build SDL
         run: |
@@ -146,6 +248,55 @@ jobs:
             target/release/boytacean-sdl-mac-x64
             target/release/libboytacean.dylib
             target/release/boytacean_libretro.dylib
+          retention-days: 5
+  build-mac-arm64:
+    name: Build Mac ARM64
+    timeout-minutes: 30
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code from repository
+        uses: actions/checkout@v6
+      - name: Setup Rust
+        run: |
+          rustup install 1.86.0
+          rustup override set 1.86.0
+      - name: Build Base
+        run: cargo build --release
+      - name: Cache SDL build
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.vcpkg-root
+            ~/.cache/vcpkg
+            ~/vcpkg
+            target/vcpkg
+          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          restore-keys: |
+            vcpkg-${{ runner.os }}-${{ runner.arch }}-
+            vcpkg-${{ runner.os }}-
+      - name: Build SDL
+        run: |
+          cd frontends/sdl
+          cargo install cargo-vcpkg --locked && cargo vcpkg -v build
+          cargo build --release
+      - name: Build Libretro
+        run: |
+          cd frontends/libretro
+          cargo build --release
+      - name: Transform filenames
+        run: |
+          cd target/release
+          mv boytacean-sdl boytacean-sdl-mac-arm64
+          mv libboytacean.dylib libboytacean-mac-arm64.dylib
+          mv libboytacean_libretro.dylib boytacean_libretro-mac-arm64.dylib
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: boytacean-mac-arm64
+          path: |
+            target/release/boytacean-sdl-mac-arm64
+            target/release/libboytacean-mac-arm64.dylib
+            target/release/boytacean_libretro-mac-arm64.dylib
           retention-days: 5
   build-wasm:
     name: Build WASM
@@ -186,7 +337,7 @@ jobs:
           retention-days: 5
   release:
     name: Release
-    needs: [build-linux, build-windows, build-mac, build-wasm]
+    needs: [build-linux, build-linux-arm64, build-windows, build-windows-arm64, build-mac, build-mac-arm64, build-wasm]
     timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
@@ -200,10 +351,19 @@ jobs:
             boytacean-linux/boytacean-sdl-linux-x64
             boytacean-linux/libboytacean.so
             boytacean-linux/boytacean_libretro.so
+            boytacean-linux-arm64/boytacean-sdl-linux-arm64
+            boytacean-linux-arm64/libboytacean-linux-arm64.so
+            boytacean-linux-arm64/boytacean_libretro-linux-arm64.so
             boytacean-win32/boytacean-sdl-win32-x64.exe
             boytacean-win32/boytacean.dll
             boytacean-win32/boytacean_libretro.dll
+            boytacean-win32-arm64/boytacean-sdl-win32-arm64.exe
+            boytacean-win32-arm64/boytacean-win32-arm64.dll
+            boytacean-win32-arm64/boytacean_libretro-win32-arm64.dll
             boytacean-mac/boytacean-sdl-mac-x64
             boytacean-mac/libboytacean.dylib
             boytacean-mac/boytacean_libretro.dylib
+            boytacean-mac-arm64/boytacean-sdl-mac-arm64
+            boytacean-mac-arm64/libboytacean-mac-arm64.dylib
+            boytacean-mac-arm64/boytacean_libretro-mac-arm64.dylib
             boytacean-wasm/boytacean-wasm.zip
