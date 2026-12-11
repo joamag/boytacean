@@ -9,11 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-* ARM64 builds of the SDL front-end, the libretro core and the library for Linux, Windows and macOS in every release
+*
 
 ### Changed
 
 *
+
+### Fixed
+
+*
+
+## [0.16.0] - 2026-12-11
+
+### Added
+
+* ARM64 builds of the SDL front-end, the libretro core and the library for Linux, Windows and macOS in every release
 
 ### Fixed
 
