@@ -22,13 +22,13 @@ jobs:
             ~/.cache/vcpkg
             ~/vcpkg
             target/vcpkg
-          key: vcpkg-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
+          key: vcpkg-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
-            vcpkg-${{ runner.os }}-
+            vcpkg-${{ runner.arch }}-${{ runner.os }}-
       - name: Build SDL
         run: |
           cd frontends/sdl
-          apt-get update && apt-get install -y -q zip python3-jinja2
+          apt-get update && apt-get install -y -q zip python3-jinja2 pkg-config libwayland-dev libxkbcommon-dev libegl1-mesa-dev libdecor-0-dev libpulse-dev libpipewire-0.3-dev
           cargo install cargo-vcpkg --locked && cargo vcpkg -v build
           cargo build --release
       - name: Build Libretro
@@ -58,8 +58,6 @@ jobs:
     timeout-minutes: 30
     runs-on: ubuntu-26.04-arm
     container: rust:1.86.0
-    # vcpkg-rs has no default triplet for ARM64 Linux, and the native build
-    # links with the system linker, not the cross linker of .cargo/config.toml
     env:
       VCPKGRS_TRIPLET: arm64-linux
       CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: gcc
@@ -82,7 +80,7 @@ jobs:
       - name: Build SDL
         run: |
           cd frontends/sdl
-          apt-get update && apt-get install -y -q zip python3-jinja2
+          apt-get update && apt-get install -y -q zip python3-jinja2 pkg-config libwayland-dev libxkbcommon-dev libegl1-mesa-dev libdecor-0-dev libpulse-dev libpipewire-0.3-dev
           cargo install cargo-vcpkg --locked && cargo vcpkg -v build
           cargo build --release
       - name: Build Libretro
@@ -177,8 +175,6 @@ jobs:
           restore-keys: |
             vcpkg-${{ runner.arch }}-${{ runner.os }}-
       - name: Build SDL
-        # the locked winapi of cargo-vcpkg does not build for ARM64 Windows,
-        # so it is installed from its crate with only winapi updated
         run: |
           cd $env:RUNNER_TEMP
           curl -sSfL -o cargo-vcpkg.crate https://static.crates.io/crates/cargo-vcpkg/cargo-vcpkg-0.1.7.crate
