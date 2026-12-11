@@ -3,6 +3,8 @@ on:
   push:
     tags:
       - "*"
+    branches:
+      - bug/linux-release-sdl-backends
 jobs:
   build-linux:
     name: Build Linux
@@ -347,6 +349,7 @@ jobs:
           retention-days: 5
   release:
     name: Release
+    if: startsWith(github.ref, 'refs/tags/')
     needs: [build-linux, build-linux-arm64, build-windows, build-windows-arm64, build-mac, build-mac-arm64, build-wasm]
     timeout-minutes: 10
     runs-on: ubuntu-latest
