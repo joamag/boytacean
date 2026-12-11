@@ -194,9 +194,12 @@ deploy-npm:
 deploy-pypi:
   stage: deploy
   script:
-    - pip3 install twine wheel
-    - python3 setup.py sdist
-    - python3 -m twine upload -u ${PYPI_USERNAME} -p ${PYPI_PASSWORD} dist/*
+    - DEBIAN_FRONTEND=noninteractive apt-get install -y -q python3-venv
+    - python3 -m venv venv
+    - venv/bin/pip install --upgrade pip
+    - venv/bin/pip install -r requirements.txt twine
+    - venv/bin/python setup.py sdist
+    - venv/bin/python -m twine upload -u ${PYPI_USERNAME} -p ${PYPI_PASSWORD} dist/*
   dependencies:
     - build-pyo3
   only:
