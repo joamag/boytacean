@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 * Sound and Wayland support in the Linux releases of the SDL front-end, which could only run on X11 and crashed at start on most systems
+* SDL front-end builds in CI, which failed when they reused libraries built for a newer system
 
 ## [0.16.0] - 2026-12-11
 

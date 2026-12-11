@@ -199,6 +199,8 @@ jobs:
       - name: Print Rust information
         run: rustc --version
       - name: Cache SDL build
+        # restores only the caches of this image, as the libraries built
+        # in another one may need a newer glibc than this one has
         uses: actions/cache@v6
         with:
           path: |
@@ -209,7 +211,6 @@ jobs:
           key: vcpkg-${{ runner.os }}-${{ matrix.rust-version }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
             vcpkg-${{ runner.os }}-${{ matrix.rust-version }}-
-            vcpkg-${{ runner.os }}-
       - name: Install SDL dependencies
         run: cd frontends/sdl && cargo install cargo-vcpkg --locked && cargo vcpkg -v build
       - name: Verify Rust code format
@@ -367,6 +368,8 @@ jobs:
       - name: Print Rust information
         run: rustc --version
       - name: Cache SDL build
+        # restores only the caches of this image, as the libraries built
+        # in another one may need a newer glibc than this one has
         uses: actions/cache@v6
         with:
           path: |
@@ -377,7 +380,6 @@ jobs:
           key: vcpkg-${{ runner.os }}-${{ matrix.rust-image }}-${{ hashFiles('frontends/sdl/Cargo.toml') }}
           restore-keys: |
             vcpkg-${{ runner.os }}-${{ matrix.rust-image }}-
-            vcpkg-${{ runner.os }}-
       - name: Install SDL dependencies
         run: cd frontends/sdl && cargo install cargo-vcpkg --locked && cargo vcpkg -v build
       - name: Verify Rust code format
