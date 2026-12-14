@@ -25,7 +25,7 @@ Boytacean is a Game Boy and Game Boy Color emulator written in Rust. It supports
 
 - **Rust**: `cargo build --release`
 - **Python**: `pip install -e .` or `python setup.py develop`
-- **Web**: `cd frontends/web && yarn install && yarn build`
+- **Web**: `cd frontends/web && npm install && npm run build`
 - **SDL**: `cargo build --release --bin boytacean-sdl`
 
 ## Test Commands

@@ -13,11 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-*
+* Locked Web front-end and CI tool dependency versions for reproducible builds
 
 ### Fixed
 
-*
+* Web front-end builds, which failed after a new release of a bundler dependency
 
 ## [0.16.1] - 2026-12-11
 
