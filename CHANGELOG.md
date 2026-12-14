@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-* Locked Web front-end dependency and CI tool versions for reproducible builds
+* Locked Web front-end and CI tool dependency versions for reproducible builds
 
 ### Fixed
 
