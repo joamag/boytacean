@@ -50,9 +50,9 @@ build-wasm:
     - rustc --version
     - cargo install wasm-pack
     - wasm-pack build --release --target=web --out-dir=frontends/web/lib -- --features wasm
-    - cd frontends/web && npm install && NODE_ENV=production npm run build && npm run lint
-    - cd core && npm install --no-save ../lib && npm install && npm test && cd ..
-    - cd component && npm install && npm test && cd ..
+    - cd frontends/web && npm ci && NODE_ENV=production npm run build && npm run lint
+    - cd core && npm ci && npm install --no-save ../lib && npm test && cd ..
+    - cd component && npm ci && npm test && cd ..
     - npm test
   artifacts:
     paths:
@@ -184,8 +184,8 @@ deploy-npm:
   script:
     - echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
     - cd frontends/web/lib && npm publish
-    - cd ../core && npm install --no-save ../lib && npm install && npm publish
-    - cd ../component && npm install && npm publish
+    - cd ../core && npm ci && npm install --no-save ../lib && npm publish
+    - cd ../component && npm ci && npm publish
   dependencies:
     - build-wasm
   only:
