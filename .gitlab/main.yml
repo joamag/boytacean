@@ -48,7 +48,7 @@ build-wasm:
     - rustup toolchain install $RUST_VERSION
     - rustup override set $RUST_VERSION
     - rustc --version
-    - cargo install wasm-pack
+    - cargo install wasm-pack --locked
     - wasm-pack build --release --target=web --out-dir=frontends/web/lib -- --features wasm
     - cd frontends/web && npm ci && NODE_ENV=production npm run build && npm run lint
     - cd core && npm ci && npm install --no-save ../lib && npm test && cd ..
@@ -113,7 +113,7 @@ deploy-netlify-preview:
   script:
     - cd frontends/web/dist
     - cp -rp ../static/* .
-    - npm_config_yes=true npx --loglevel verbose --package=netlify-cli netlify deploy --no-build --dir=.
+    - npm_config_yes=true npx --loglevel verbose --package=netlify-cli@26.2.0 netlify deploy --no-build --dir=.
   dependencies:
     - build-wasm
   only:
@@ -124,7 +124,7 @@ deploy-netlify-prod:
   script:
     - cd frontends/web/dist
     - cp -rp ../static/* .
-    - npm_config_yes=true npx --loglevel verbose --package=netlify-cli netlify deploy --no-build --dir=. --prod
+    - npm_config_yes=true npx --loglevel verbose --package=netlify-cli@26.2.0 netlify deploy --no-build --dir=. --prod
   dependencies:
     - build-wasm
   only:
@@ -135,7 +135,7 @@ deploy-cloudflare-master:
   script:
     - cd frontends/web/dist
     - cp -rp ../static/* .
-    - npm_config_yes=true npx --loglevel verbose wrangler pages deploy . --project-name=boytacean --branch master
+    - npm_config_yes=true npx --loglevel verbose wrangler@4.86.0 pages deploy . --project-name=boytacean --branch master
   dependencies:
     - build-wasm
   only:
@@ -146,7 +146,7 @@ deploy-cloudflare-stable:
   script:
     - cd frontends/web/dist
     - cp -rp ../static/* .
-    - npm_config_yes=true npx --loglevel verbose wrangler pages deploy . --project-name=boytacean --branch stable
+    - npm_config_yes=true npx --loglevel verbose wrangler@4.86.0 pages deploy . --project-name=boytacean --branch stable
   dependencies:
     - build-wasm
   only:
@@ -157,9 +157,9 @@ deploy-cloudflare-prod:
   script:
     - cd frontends/web/dist
     - cp -rp ../static/* .
-    - npm_config_yes=true npx --loglevel verbose wrangler pages deploy . --project-name=boytacean --branch prod
-    - npm_config_yes=true npx --loglevel verbose wrangler pages deploy . --project-name=boytacean --branch production
-    - npm_config_yes=true npx --loglevel verbose wrangler pages deploy . --project-name=boytacean --branch main
+    - npm_config_yes=true npx --loglevel verbose wrangler@4.86.0 pages deploy . --project-name=boytacean --branch prod
+    - npm_config_yes=true npx --loglevel verbose wrangler@4.86.0 pages deploy . --project-name=boytacean --branch production
+    - npm_config_yes=true npx --loglevel verbose wrangler@4.86.0 pages deploy . --project-name=boytacean --branch main
   dependencies:
     - build-wasm
   only:

@@ -313,7 +313,7 @@ jobs:
           apt-get update
           apt-get install -y -q cmake
       - name: Install wasm-pack
-        run: cargo install wasm-pack
+        run: cargo install wasm-pack --locked
       - name: Build WASM
         run: wasm-pack build --release --target=web --out-dir=frontends/web/lib -- --features wasm
       - name: Install Node.js 18

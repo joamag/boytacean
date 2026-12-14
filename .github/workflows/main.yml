@@ -111,7 +111,7 @@ jobs:
       - name: Run unit tests
         run: cargo test
       - name: Install wasm-pack
-        run: cargo install wasm-pack
+        run: cargo install wasm-pack --locked
       - name: Build WASM Web binary
         run: wasm-pack build --release --target=web --out-dir=frontends/web/lib -- --features wasm
       - name: Install Node.js ${{ matrix.node-version }}
