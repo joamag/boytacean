@@ -180,6 +180,7 @@ impl Arm7Tdmi {
     }
 
     #[inline(always)]
+    /// Sets the register at the given index with the provided value.
     pub fn set_reg(&mut self, index: u32, value: u32) {
         let index = index as usize & 0xF;
         self.regs[index] = value;
